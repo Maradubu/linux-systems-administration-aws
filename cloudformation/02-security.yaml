@@ -1,0 +1,93 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: >
+  Security configuration for the Linux Systems Administration
+  project on AWS.
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: linux-admin
+    Description: Name used to identify this environment.
+
+Resources:
+
+  # --------------------------------------------------
+  # EC2 Security Group
+  # --------------------------------------------------
+
+  LinuxAdminSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security group for Linux administration server
+      VpcId:
+        Fn::ImportValue: linux-admin-network-VpcId
+
+      SecurityGroupIngress: []
+
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+
+      Tags:
+        - Key: Name
+          Value: !Sub '${EnvironmentName}-sg'
+
+  # --------------------------------------------------
+  # EC2 IAM Role
+  # --------------------------------------------------
+
+  LinuxAdminEC2Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${EnvironmentName}-ec2-role'
+
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - ec2.amazonaws.com
+            Action:
+              - sts:AssumeRole
+
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+      Tags:
+        - Key: Name
+          Value: !Sub '${EnvironmentName}-ec2-role'
+
+  # --------------------------------------------------
+  # EC2 Instance Profile
+  # --------------------------------------------------
+
+  LinuxAdminInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: !Sub '${EnvironmentName}-instance-profile'
+      Roles:
+        - !Ref LinuxAdminEC2Role
+
+Outputs:
+
+  SecurityGroupId:
+    Description: ID of the Linux Admin EC2 security group
+    Value: !Ref LinuxAdminSecurityGroup
+    Export:
+      Name: !Sub '${AWS::StackName}-SecurityGroupId'
+
+  InstanceProfileName:
+    Description: Name of the EC2 instance profile
+    Value: !Ref LinuxAdminInstanceProfile
+    Export:
+      Name: !Sub '${AWS::StackName}-InstanceProfileName'
+
+  IAMRoleArn:
+    Description: ARN of the Linux Admin EC2 IAM role
+    Value: !GetAtt LinuxAdminEC2Role.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-IAMRoleArn'
