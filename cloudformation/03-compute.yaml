@@ -1,0 +1,107 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: >
+  Amazon Linux 2023 EC2 compute instance for the
+  Linux Systems Administration project.
+
+Parameters:
+
+  EnvironmentName:
+    Type: String
+    Default: linux-admin
+    Description: Name used to identify this environment.
+
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+    Description: Latest Amazon Linux 2023 x86_64 AMI.
+
+  InstanceType:
+    Type: String
+    Default: t3.micro
+    AllowedValues:
+      - t3.micro
+      - t3.small
+    Description: EC2 instance type.
+
+Resources:
+
+  # --------------------------------------------------
+  # Linux Administration EC2 Instance
+  # --------------------------------------------------
+
+  LinuxAdminInstance:
+    Type: AWS::EC2::Instance
+
+    Properties:
+
+      ImageId: !Ref LatestAmiId
+
+      InstanceType: !Ref InstanceType
+
+      IamInstanceProfile:
+        Fn::ImportValue: linux-admin-security-InstanceProfileName
+
+      CreditSpecification:
+        CPUCredits: standard
+
+      MetadataOptions:
+        HttpEndpoint: enabled
+        HttpTokens: required
+        HttpPutResponseHopLimit: 1
+
+      NetworkInterfaces:
+        - DeviceIndex: 0
+          AssociatePublicIpAddress: true
+          DeleteOnTermination: true
+
+          SubnetId:
+            Fn::ImportValue: linux-admin-network-PublicSubnetId
+
+          GroupSet:
+            - Fn::ImportValue: linux-admin-security-SecurityGroupId
+
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 8
+            VolumeType: gp3
+            Encrypted: true
+            DeleteOnTermination: true
+
+      Monitoring: false
+
+      InstanceInitiatedShutdownBehavior: stop
+
+      Tags:
+        - Key: Name
+          Value: !Sub '${EnvironmentName}-server'
+
+        - Key: Project
+          Value: Linux-Systems-Administration-AWS
+
+        - Key: Environment
+          Value: Lab
+
+        - Key: ManagedBy
+          Value: CloudFormation
+
+Outputs:
+
+  InstanceId:
+    Description: ID of the Linux administration EC2 instance
+    Value: !Ref LinuxAdminInstance
+    Export:
+      Name: !Sub '${AWS::StackName}-InstanceId'
+
+  AvailabilityZone:
+    Description: Availability Zone of the EC2 instance
+    Value: !GetAtt LinuxAdminInstance.AvailabilityZone
+
+  InstanceType:
+    Description: EC2 instance type
+    Value: !Ref InstanceType
+
+  OperatingSystem:
+    Description: Operating system
+    Value: Amazon Linux 2023
