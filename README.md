@@ -125,9 +125,9 @@ The environment is designed to keep AWS expenditure low.
 - [x] Deploy public and private subnets.
 - [x] Configure Internet Gateway and routing.
 - [x] Configure S3 Gateway Endpoint.
-- [ ] Create IAM roles and security groups using CloudFormation.
-- [ ] Deploy Amazon Linux 2023 EC2 instance.
-- [ ] Configure Systems Manager remote administration.
+- [x] Create IAM roles and security groups using CloudFormation.
+- [x] Deploy Amazon Linux 2023 EC2 instance.
+- [x] Configure Systems Manager remote administration.
 - [ ] Implement CloudWatch monitoring.
 - [ ] Complete practical Linux administration exercises.
 - [ ] Develop Bash automation scripts.
