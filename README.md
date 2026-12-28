@@ -16,7 +16,9 @@ The project simulates the responsibilities of a junior Linux Systems Administrat
 
 ## Architecture
 
-The infrastructure is being deployed in AWS Europe (London), `eu-west-2`.
+The following diagram illustrates the AWS infrastructure deployed for this Linux Systems Administration project in the London region (`eu-west-2`).
+
+![AWS Linux Administration Architecture](diagrams/linux-admin-aws-architecture.png)
 
 The initial architecture consists of:
 
