@@ -1,0 +1,6 @@
+# macOS Finder metadata
+.DS_Store
+
+# macOS directory metadata
+.AppleDouble
+.LSOverride

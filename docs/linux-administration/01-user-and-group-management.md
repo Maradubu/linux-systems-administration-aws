@@ -222,11 +222,3 @@ I will include terminal screenshots in:
 `docs/evidence/users-and-groups/`
 
 These will show the account creation, group membership, sudo configuration, directory ownership and permission verification.
-
-## 10. Exercise status
-
-**In progress.**
-
-I have created my administrative account, configured its privileges, established the developers group and created the shared development directory.
-
-The next stage is to configure and test group inheritance and access controls.
