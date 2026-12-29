@@ -217,8 +217,16 @@ I also learned the importance of verifying every administrative change rather th
 
 ## 9. Evidence
 
-I will include terminal screenshots in:
+I captured the following screenshots to demonstrate the commands I executed and verify the results.
 
-`docs/evidence/users-and-groups/`
+### 1. User creation
+![User creation](../evidence/users-and-groups/01-user-creation.png)
 
-These will show the account creation, group membership, sudo configuration, directory ownership and permission verification.
+### 2. Sudo privileges
+![Sudo privileges](../evidence/users-and-groups/02-sudo-privileges.png)
+
+### 3. Group management
+![Group management](../evidence/users-and-groups/03-group-management.png)
+
+### 4. Directory ownership and permissions
+![Directory ownership and permissions](../evidence/users-and-groups/04-directory-ownership-and-permissions.png)
